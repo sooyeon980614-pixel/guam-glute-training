@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7e9e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="힙 트레이닝">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>괌 6주 힙 트레이닝</title>
+<style>
+:root{--bg:#fff9f7;--card:#fff;--ink:#382d2b;--muted:#8b7772;--pink:#d87983;--pale:#fae9e9;--line:#f0dddd;--green:#538b70;--shadow:0 8px 24px #71434b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 20px;background:linear-gradient(135deg,#f9e5e4,#fff3eb);border-radius:0 0 28px 28px}
+.wrap{max-width:680px;margin:auto;padding:0 16px 40px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#9e696d;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{font-size:25px;line-height:1.2;margin:7px 0}.goal{background:#fff9;border:1px solid #fff;padding:9px 12px;border-radius:15px;text-align:center;white-space:nowrap}.goal b{font-size:20px}.goal small{display:block;color:var(--muted);font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#fff9;border:1px solid #fff;border-radius:15px;padding:11px;text-align:center}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+main{padding-top:17px}.section-title{font-size:17px;font-weight:800;margin:22px 2px 11px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tab{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;color:var(--ink);font-weight:700}.tab.active{background:var(--pale);border-color:var(--pink);color:#9d4f5b}.tab small{display:block;font-weight:500;color:var(--muted);margin-top:4px}
+.progress-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}.bar{height:9px;border-radius:20px;background:#f4e8e6;overflow:hidden}.bar div{height:100%;width:0;background:var(--pink);border-radius:20px;transition:.2s}
+.exercise{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #f5eaea}.exercise:last-child{border:0}.exercise input{width:21px;height:21px;accent-color:var(--pink)}.exercise strong{font-size:14px}.exercise small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.rest{font-size:11px;color:var(--muted);white-space:nowrap}
+.weekgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.weekbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 2px;font-size:12px;color:var(--ink)}.weekbtn.active{background:var(--pale);border-color:var(--pink);font-weight:800}
+.note{background:#fff5f3;border-radius:13px;padding:12px;font-size:13px;line-height:1.55;color:#765c59;margin-top:11px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}input[type=number],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px}textarea{resize:vertical}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--pink);color:white;font-weight:800;font-size:14px;width:100%;margin-top:10px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px 8px 25px}
+@media(min-width:600px){header{border-radius:0 0 32px 32px}.wrap{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="eyebrow">6 WEEK GLUTE PROJECT</div><h1>괌 6주 힙 트레이닝 🍑</h1><div style="font-size:12px;color:#866e69">주 2회 · 60분 · 스쿼트 없이</div></div><div class="goal"><b>50kg</b><small>목표 체중</small></div></div>
+ <div class="stats"><div class="stat"><b>주 2회</b><span>평일 운동</span></div><div class="stat"><b>60분</b><span>1회 운동</span></div><div class="stat"><b>6주</b><span>훈련 기간</span></div></div>
+</div></header>
+<main class="wrap">
+ <div class="section-title">이번 주 운동</div>
+ <div class="card">
+  <div class="progress-head"><span>주간 체크 진행률</span><span id="progressText">0 / 16</span></div><div class="bar"><div id="progressBar"></div></div>
+  <p class="muted" style="margin:9px 0 0">운동을 마칠 때마다 체크해 주세요. 기록은 이 기기의 브라우저에 저장됩니다.</p>
+ </div>
+ <div class="tabs">
+  <button class="tab active" id="tabA">월요일 · DAY 1<small>힙 볼륨 + 등</small></button>
+  <button class="tab" id="tabB">목요일 · DAY 2<small>힙라인 + 상체</small></button>
+ </div>
+ <div class="section-title" id="dayTitle">DAY 1 · 힙 볼륨</div>
+ <div class="card"><div class="progress-head"><span>오늘의 체크리스트</span><span id="dayCount">0 / 8</span></div><div id="exerciseList"></div></div>
+ <div class="section-title">6주 훈련 가이드</div>
+ <div class="card"><div class="weekgrid" id="weekGrid"></div><div class="note"><b id="weekTitle">1주 차 · 적응</b><div id="weekDesc">가벼운 무게로 자세와 기구 사용법을 익히세요.</div></div></div>
+ <div class="section-title">오늘의 운동 기록</div>
+ <div class="card">
+  <label for="weight">체중 (kg)</label><input id="weight" type="number" inputmode="decimal" step="0.1" placeholder="예: 50.0">
+  <label for="condition">컨디션</label><select id="condition"><option>좋음</option><option>보통</option><option>피곤함</option><option>호흡 불편함</option></select>
+  <label for="memo">중량 / 횟수 / 메모</label><textarea id="memo" rows="3" placeholder="예: 힙 쓰러스트 30kg × 12회"></textarea>
+  <button class="btn" id="saveLog">오늘 기록 저장</button><div class="muted" id="saveMessage" aria-live="polite"></div>
+ </div>
+ <div class="section-title">운동 기록</div><div class="card" id="history"><div class="muted">아직 저장된 기록이 없습니다.</div></div>
+ <div class="section-title">안전 체크</div>
+ <div class="card">
+  <div style="font-size:13px;line-height:1.9">✓ 5~10분 가벼운 준비운동<br>✓ 무거운 중량에서 숨 참지 않기<br>✓ 처방된 흡입제와 의료진의 사용 지침 준비<br>✓ 쌕쌕거림·가슴 답답함·호흡곤란 시 즉시 운동 중단</div>
+  <div class="note">천식 증상이 자주 나타나거나 잘 조절되지 않으면 강도 높은 운동을 진행하기 전에 담당 의료진과 상의하세요.</div>
+ </div>
+ <div class="btnrow"><button class="btn secondary" id="resetWeek">이번 주 체크 초기화</button><button class="btn secondary" id="exportData">기록 내보내기</button></div>
+ <footer>괌 여행 전 건강하고 탄탄하게 💗<br>체중 감량보다 꾸준한 근력 운동과 회복을 우선하세요.</footer>
+</main>
+<script>
+const PLAN={
+ a:{title:'DAY 1 · 힙 볼륨',items:[['준비운동','5~10분','가볍게'],['힙 쓰러스트','4세트 × 10~12회','120초 휴식'],['루마니안 데드리프트','3세트 × 10~12회','90초 휴식'],['힙 어브덕션','3세트 × 15~20회','60초 휴식'],['케이블 킥백','2세트 × 12~15회','60초 휴식'],['랫풀다운','3세트 × 12회','60초 휴식'],['사이드 레터럴 레이즈','2세트 × 15회','60초 휴식'],['데드버그','2세트','편안한 호흡']]},
+ b:{title:'DAY 2 · 힙라인',items:[['준비운동','5~10분','가볍게'],['글루트 백 익스텐션','3세트 × 12회','90초 휴식'],['싱글 레그 힙 쓰러스트','3세트 × 양쪽 10회','90초 휴식'],['시티드 레그 컬','3세트 × 12회','60초 휴식'],['힙 어브덕션','3세트 × 15~20회','60초 휴식'],['시티드 로우','3세트 × 12회','60초 휴식'],['리버스 펙덱','2세트 × 15회','60초 휴식'],['플랭크','2세트 × 30초','편안한 호흡']]}
+};
+const WEEKS=[
+['적응','가벼운 무게로 자세와 기구 사용법을 익히세요. 3~4회 더 할 수 있는 여유를 남기세요.'],
+['기초 회복','반복 횟수와 자세를 안정화하세요. 무리한 중량 증가는 피하세요.'],
+['점진적 증가','목표 반복 횟수를 안정적으로 달성하고 2~3회 여유를 남기세요.'],
+['근육 자극','자세가 안정된 운동만 중량을 약 2~5% 올려보세요.'],
+['집중 훈련','좋은 자세를 유지하며 1~2회 여유를 남기고 훈련하세요.'],
+['회복','세트 수를 30~40% 줄여 피로를 줄이고 여행 컨디션을 챙기세요.']
+];
+const KEY='guamGluteAppV1';
+let state={day:'a',week:0,checks:{a:{},b:{}},logs:[]};
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old)state={...state,...old}}catch(e){}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function render(){
+ $('tabA').classList.toggle('active',state.day==='a');$('tabB').classList.toggle('active',state.day==='b');
+ const p=PLAN[state.day];$('dayTitle').textContent=p.title;
+ $('exerciseList').innerHTML=p.items.map((x,i)=>`<label class="exercise"><input type="checkbox" data-i="${i}" ${state.checks[state.day][i]?'checked':''}><span><strong>${x[0]}</strong><small>${x[1]}</small></span><span class="rest">${x[2]}</span></label>`).join('');
+ $('exerciseList').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{state.checks[state.day][el.dataset.i]=el.checked;persist();renderProgress()}));
+ $('dayCount').textContent=Object.values(state.checks[state.day]).filter(Boolean).length+' / 8';
+ $('weekGrid').innerHTML=WEEKS.map((w,i)=>`<button class="weekbtn ${state.week===i?'active':''}" data-week="${i}">${i+1}주</button>`).join('');
+ $('weekGrid').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.week=+b.dataset.week;persist();render()}));
+ $('weekTitle').textContent=(state.week+1)+'주 차 · '+WEEKS[state.week][0];$('weekDesc').textContent=WEEKS[state.week][1];
+ renderProgress();renderHistory();
+}
+function renderProgress(){let n=Object.values(state.checks).reduce((s,o)=>s+Object.values(o).filter(Boolean).length,0);$('progressText').textContent=n+' / 16';$('progressBar').style.width=(n/16*100)+'%';$('dayCount').textContent=Object.values(state.checks[state.day]).filter(Boolean).length+' / 8'}
+function renderHistory(){$('history').innerHTML=state.logs.length?state.logs.slice().reverse().map(l=>`<div class="history-item"><b>${l.date} · ${l.day}</b><br><span class="muted">${l.weight?l.weight+'kg · ':''}${l.condition} · ${escapeHtml(l.memo||'메모 없음')}</span></div>`).join(''):'<div class="muted">아직 저장된 기록이 없습니다.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('tabA').onclick=()=>{state.day='a';persist();render()};$('tabB').onclick=()=>{state.day='b';persist();render()};
+$('saveLog').onclick=()=>{state.logs.push({date:new Date().toLocaleDateString('ko-KR'),day:state.day==='a'?'월요일 DAY 1':'목요일 DAY 2',weight:$('weight').value,condition:$('condition').value,memo:$('memo').value});persist();renderHistory();$('saveMessage').textContent='기록을 이 기기에 저장했어요. 오늘도 수고했어요! 💗';$('memo').value=''};
+$('resetWeek').onclick=()=>{if(confirm('이번 주 운동 체크를 모두 초기화할까요? 저장된 운동 기록은 유지됩니다.')){state.checks={a:{},b:{}};persist();render()}};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='guam-glute-training-record.json';a.click();URL.revokeObjectURL(url)};
+render();
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>

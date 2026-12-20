@@ -1,0 +1,14 @@
+{
+  "name": "괌 6주 힙 트레이닝",
+  "short_name": "힙 트레이닝",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9f7",
+  "theme_color": "#f7e9e8",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
